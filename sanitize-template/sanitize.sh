@@ -80,6 +80,9 @@ rsync -a \
   --exclude='screenshots' \
   --exclude='经验总结' \
   --exclude='致继任者' \
+  --exclude='reference' \
+  --exclude='my_requirement.md' \
+  --exclude='项目字典' \
   "$SOURCE/" "$TARGET/"
 
 # Remove sensitive directories
