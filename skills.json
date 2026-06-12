@@ -1,0 +1,73 @@
+{
+  "version": "1.1",
+  "ecosystem": "Polarisor",
+  "description": "AI-native personal infrastructure — from information digestion to autonomous agents",
+  "github_org": "beichenO2",
+  "naming_note": "Public mirrors use the <OriginalRepo>_OpenSource convention; the private source repos stay local-only.",
+  "skills": [
+    {
+      "name": "ai-agent",
+      "label": "AI Agent 框架",
+      "description": "多模型路由 + 语义记忆 + 自主规划执行引擎",
+      "repos": ["PolarClaw_OpenSource", "PolarPilot_OpenSource", "Agent_core_OpenSource"],
+      "deps": ["infra"],
+      "highlight": "LLM Router / Memory Blocks / YOLO Engine / Skill Ecosystem"
+    },
+    {
+      "name": "ide-copilot",
+      "label": "IDE Copilot Hub",
+      "description": "Cursor/VSCode Agent Hub — 多 Agent 注册、Web 管控、MCP 桥接",
+      "repos": ["PolarCopilot_OpenSource", "Agent_core_OpenSource"],
+      "deps": ["infra"],
+      "highlight": "Hub Web UI / Agent Registry / SSoT Management / YOLO Alignment"
+    },
+    {
+      "name": "info-digest",
+      "label": "信息消化引擎",
+      "description": "多平台自动采集 → LLM 摘要 → 知识图谱 → 每日 Digest",
+      "repos": ["digist_OpenSource", "KnowLever_OpenSource", "PolarClock_OpenSource"],
+      "deps": ["infra"],
+      "highlight": "11-platform Scraper / Knowledge Graph / Evolution Pipeline / Daily Digest"
+    },
+    {
+      "name": "auto-office",
+      "label": "自动化报告",
+      "description": "一份数据，五种格式（PPT / PDF / Word / LaTeX / HTML）+ AI 去味处理",
+      "repos": ["AutoOffice_OpenSource"],
+      "deps": [],
+      "highlight": "Multi-format / De-AI Flavor / Template Engine / Quality Scoring"
+    },
+    {
+      "name": "quant",
+      "label": "量化交易",
+      "description": "AI 生成策略 + 回测框架 + 实盘对接",
+      "repos": ["tqsdk_OpenSource"],
+      "deps": [],
+      "highlight": "Strategy Generation / Backtesting / Live Trading Interface"
+    },
+    {
+      "name": "infra",
+      "label": "基础设施",
+      "description": "端口管理 + 进程守护 + 密钥管理 + 运维监控 + 状态管理",
+      "repos": ["PolarPort_OpenSource", "PolarProcess_OpenSource", "PolarPrivate_OpenSource", "PolarOps_OpenSource", "SOTAgent_OpenSource"],
+      "deps": [],
+      "highlight": "Port Allocation / Process Daemon / Secret Vault / Health Monitor"
+    },
+    {
+      "name": "design-system",
+      "label": "设计系统",
+      "description": "统一视觉语言 + 可复用组件库",
+      "repos": ["PolarDesign_OpenSource"],
+      "deps": [],
+      "highlight": "Design Tokens / Component Library / Theme System"
+    },
+    {
+      "name": "full",
+      "label": "完整生态",
+      "description": "全部项目一键部署",
+      "repos": ["ALL"],
+      "deps": [],
+      "highlight": "Everything"
+    }
+  ]
+}

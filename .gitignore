@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.*
+*.sqlite
+*.db
+data/
+.planning/
+.sotagent-outbox/
+任务书/
+tmp/
+*.log
+.DS_Store
+*.secret
+*.key
+*.pem
+credentials*
+tokens*
