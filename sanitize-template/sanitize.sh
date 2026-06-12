@@ -47,6 +47,8 @@ rsync -a \
   --exclude='dist' \
   --exclude='build' \
   --exclude='out' \
+  --exclude='release' \
+  --exclude='runs' \
   --exclude='.next' \
   --exclude='.turbo' \
   --exclude='.cache' \
@@ -129,6 +131,17 @@ if [[ -n "$SCRUB_FILES" ]]; then
     sed -i '' -E 's#/Users/[A-Za-z0-9._-]+#~#g' "$f" 2>/dev/null && \
       echo -e "  ${GREEN}~${NC} scrubbed: ${f#$TARGET/}"
   done <<< "$SCRUB_FILES"
+fi
+
+# Scrub Tailscale private IPs (100.64.0.0/10 CGNAT range) — private VPN addresses,
+# not service ports; must not be published.
+echo "Scrubbing Tailscale private IPs (100.64.0.0/10 → <tailscale-ip>)..."
+TS_FILES=$(grep -rlIE '100\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\.[0-9]+\.[0-9]+' "$TARGET" 2>/dev/null || true)
+if [[ -n "$TS_FILES" ]]; then
+  while IFS= read -r f; do
+    sed -i '' -E 's#100\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\.[0-9]+\.[0-9]+#<tailscale-ip>#g' "$f" 2>/dev/null && \
+      echo -e "  ${GREEN}~${NC} scrubbed TS IP: ${f#$TARGET/}"
+  done <<< "$TS_FILES"
 fi
 
 # Copy .gitignore template

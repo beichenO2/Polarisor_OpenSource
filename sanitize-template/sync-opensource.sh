@@ -39,8 +39,9 @@ mirror_name() {
 
 # Every project that has a public mirror
 ALL_PROJECTS=(
-  Agent_core AutoOffice Clock PolarClaw PolarCopilot PolarDesign PolarOps
-  PolarPilot PolarPort PolarPrivate PolarProcess PolarUI SOTAgent digist tqsdk
+  Agent_core AutoOffice Clock KnowLever PolarClaw PolarCopilot PolarDesign
+  PolarOps PolarPilot PolarPort PolarPrivate PolarProcess PolarUI SOTAgent
+  digist tqsdk
 )
 
 sync_one() {
@@ -65,7 +66,7 @@ sync_one() {
 
   # 3. safety gate (real keys or leftover home paths, excluding test fixtures)
   local bad
-  bad="$(grep -rIlE '(sk-[A-Za-z0-9]{16}|ghp_[A-Za-z0-9]{20}|AKIA[0-9A-Z]{16}|/Users/[A-Za-z0-9._-]+)' "$tgt" 2>/dev/null | grep -v '/tests/' | head -3)"
+  bad="$(grep -rIlE '(sk-[A-Za-z0-9]{16}|ghp_[A-Za-z0-9]{20}|AKIA[0-9A-Z]{16}|/Users/[A-Za-z0-9._-]+|100\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\.[0-9]+\.[0-9]+)' "$tgt" 2>/dev/null | grep -v '/tests/' | head -3)"
   if [[ -n "$bad" ]]; then
     echo -e "  ${RED}ABORT — sensitive content detected:${NC}"
     echo "$bad" | sed "s#$tgt/#    #"
